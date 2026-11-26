@@ -1,0 +1,7 @@
+@use "sass:color";
+
+@import "dragula.css";
+
+.css-only {
+    color: color.adjust(#000, $lightness: 10%);
+}
