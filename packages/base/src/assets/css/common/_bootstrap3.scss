@@ -329,19 +329,22 @@ select.form-control:not([multiple]):not([size]) {
     }
 }
 
-/* titatoggle sliders (checkbox-slider*) are shown as Bootstrap 5 switches */
+/* titatoggle sliders (checkbox-slider*) are shown as commons switches (structure/form) */
 [class*="checkbox-slider"] {
+    --wrensec-switch-height: calc(var(--bs-body-line-height) * 1em);
+
     label {
-        padding-left: bootstrap.$form-switch-padding-start;
+        padding-left: calc(var(--wrensec-switch-height) * 2 + .5em);
     }
 
     input[type="checkbox"] {
         @extend .form-check-input;
         --bs-form-switch-bg: #{bootstrap.escape-svg(bootstrap.$form-switch-bg-image)};
         position: absolute;
-        width: bootstrap.$form-switch-width;
-        margin-top: .25em;
-        margin-left: bootstrap.$form-switch-padding-start * -1;
+        width: calc(var(--wrensec-switch-height) * 2);
+        height: var(--wrensec-switch-height);
+        margin-top: 0;
+        margin-left: calc(var(--wrensec-switch-height) * -2 - .5em);
         background-image: var(--bs-form-switch-bg);
         background-position: left center;
         border-radius: bootstrap.$form-switch-border-radius;

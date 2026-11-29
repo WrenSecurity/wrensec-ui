@@ -117,6 +117,8 @@
   `<div class="checkbox checkbox-slider-primary checkbox-slider checkbox-slider--b"><label><input type="checkbox">
   <span>Label</span></label></div>` → `<div class="form-check form-switch"><input class="form-check-input"
   type="checkbox" role="switch" id="active"><label class="form-check-label" for="active">Label</label></div>`.
+  Commons switches are as tall as a line of text (40px × 20px as the default titatoggle sliders), the size classes
+  (`checkbox-slider-sm`, `checkbox-slider-md`, `checkbox-slider-lg`) have no replacement.
 * Font Awesome has been upgraded from 4.7 to 7 Free (see https://docs.fontawesome.com/web/setup/upgrade/):
   * commons structure includes Font Awesome (module `common/fontawesome`), remove imports of
     `fontawesome/css/font-awesome.css` and `fontawesome/less/variables.less`; the fonts are provided in
