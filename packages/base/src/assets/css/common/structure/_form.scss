@@ -77,6 +77,32 @@ button.form-control-feedback {
     --wrensec-feedback-color: var(--bs-success-text-emphasis);
 }
 
+/*
+ * Switches are as tall as a line of text and twice as wide (40px × 20px with the 14px text as titatoggle switches
+ * were, Bootstrap 5 switches are 2em × 1em)
+ */
+.form-switch {
+    --wrensec-switch-height: calc(var(--bs-body-line-height) * 1em);
+    padding-left: calc(var(--wrensec-switch-height) * 2 + .5em);
+
+    .form-check-input {
+        width: calc(var(--wrensec-switch-height) * 2);
+        height: var(--wrensec-switch-height);
+        margin-top: 0;
+        margin-left: calc(var(--wrensec-switch-height) * -2 - .5em);
+    }
+
+    &.form-check-reverse {
+        padding-right: calc(var(--wrensec-switch-height) * 2 + .5em);
+        padding-left: 0;
+
+        .form-check-input {
+            margin-right: calc(var(--wrensec-switch-height) * -2 - .5em);
+            margin-left: 0;
+        }
+    }
+}
+
 .has-error, .has-warning, .has-success {
     .form-text,
     .form-label,

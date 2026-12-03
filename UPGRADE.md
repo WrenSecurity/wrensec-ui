@@ -9,6 +9,11 @@
   packages the application depends on).
 * Supported browsers are Chrome and Edge 111, Firefox 114 and Safari 16.4 or newer (see `README.md`); commons
   styles and scripts use features of these browsers (e.g. CSS custom properties and `color-mix()`).
+* The `migrate` assembly is a command line tool (`@wrensecurity/commons-ui-migrate`) that makes most of the changes
+  below in application sources and customer template overrides, and reports what it can't change with the file, line
+  and replacement (see `packages/migrate/README.md`): run `wrensec-ui-migrate scss` (Less to SCSS), then
+  `wrensec-ui-migrate bootstrap5` (Bootstrap 3 classes and data attributes), fix the reported items and remove
+  `@use "common/bootstrap3";`.
 * Commons styles are SCSS instead of Less (`css/common/**/*.scss`, the `*.less` files have been removed). They are
   Sass modules to be built by applications (Less stylesheets can no longer import them):
   * `@use "common/common";` is a single entry point for the structure and the theme (replaces
@@ -98,9 +103,10 @@
   `float-start` / `float-end`, `text-left` / `text-right` → `text-start` / `text-end`, `sr-only` →
   `visually-hidden`, `help-block` → `form-text`, `control-label` → `col-form-label`, `input-lg` →
   `form-control-lg`, `btn-block` → `w-100`, `btn-default` → `btn-outline-primary`, `hidden` → `d-none`,
-  `checkbox` → `form-check`, `data-toggle` / `data-target` / `data-dismiss` → `data-bs-*` and dropdown carets
-  are added by Bootstrap (remove `<span class="caret"></span>` from dropdown toggles, and the `dropdown-toggle` class
-  from icon only toggles that should have no caret).
+  `text-muted` → `text-body-secondary` (deprecated in Bootstrap 5.3, used by commons markup), `checkbox` →
+  `form-check`, `data-toggle` / `data-target` / `data-dismiss` → `data-bs-*` and dropdown carets are added by
+  Bootstrap (remove `<span class="caret"></span>` from dropdown toggles, and the `dropdown-toggle` class from icon
+  only toggles that should have no caret).
 * `css/selectize.css` is the Selectize Bootstrap 5 theme (commons structure adapts it to the Bootstrap theme colors)
   and the backgrid paginator (`ThemeablePaginator`) renders Bootstrap 5 pagination (`page-item` / `page-link`).
 * Sortable backgrid column headers are buttons (as rendered by backgrid 0.3.8) instead of links, which makes sorting
@@ -111,6 +117,8 @@
   `<div class="checkbox checkbox-slider-primary checkbox-slider checkbox-slider--b"><label><input type="checkbox">
   <span>Label</span></label></div>` → `<div class="form-check form-switch"><input class="form-check-input"
   type="checkbox" role="switch" id="active"><label class="form-check-label" for="active">Label</label></div>`.
+  Commons switches are as tall as a line of text (40px × 20px as the default titatoggle sliders), the size classes
+  (`checkbox-slider-sm`, `checkbox-slider-md`, `checkbox-slider-lg`) have no replacement.
 * Font Awesome has been upgraded from 4.7 to 7 Free (see https://docs.fontawesome.com/web/setup/upgrade/):
   * commons structure includes Font Awesome (module `common/fontawesome`), remove imports of
     `fontawesome/css/font-awesome.css` and `fontawesome/less/variables.less`; the fonts are provided in
